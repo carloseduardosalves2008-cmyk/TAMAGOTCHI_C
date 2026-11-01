@@ -78,7 +78,7 @@ void DrawAccessories (GuardaRoupa *acessorios, int indice)
         DrawTexture(acessorios[indice].textura_maior,240,125,WHITE);
         break;
         case 1:
-        DrawTexture(acessorios[indice].textura_maior,283,87,WHITE);
+        DrawTexture(acessorios[indice].textura_maior,300,90,WHITE);
         break;
         case 2:
         DrawTexture(acessorios[indice].textura_maior,270,200,WHITE);

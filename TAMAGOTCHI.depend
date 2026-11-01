@@ -1,5 +1,5 @@
 # depslib dependency file v1.0
-1793422556 source:c:\users\cadudz\downloads\tamagotchi\main.c
+1793502098 source:c:\users\cadudz\downloads\tamagotchi\main.c
 	<string.h>
 	"raylib.h"
 	"computacao.h"
@@ -10,7 +10,7 @@
 	<raylib.h>
 	"computacao.h"
 
-1793423413 source:c:\users\cadudz\downloads\tamagotchi\exibicao.c
+1793502696 source:c:\users\cadudz\downloads\tamagotchi\exibicao.c
 	"exibicao.h"
 
 1792637452 source:c:\users\cadudz\downloads\tamagotchi\recursos.rc
@@ -18,7 +18,7 @@
 1793423474 source:c:\users\cadudz\downloads\tamagotchi\computacao.c
 	"computacao.h"
 
-1793331160 c:\users\cadudz\downloads\tamagotchi\computacao.h
+1793548531 c:\users\cadudz\downloads\tamagotchi\computacao.h
 	<time.h>
 	<stdlib.h>
 	<raylib.h>

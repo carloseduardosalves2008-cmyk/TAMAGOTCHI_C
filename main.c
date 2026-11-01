@@ -22,6 +22,7 @@ int main()
     int moedas=0;
     int volume=-1;
     int cuidado=0;
+    int cuidado2=0;
     int tipo = sorteio(10,1);
     int mostrar=1;
     int Tamanho_Guarda_Roupa = 6;
@@ -72,12 +73,12 @@ int main()
     Texture2D darksmile = LoadTexture("darksmile.png");
     Texture2D darkheart = LoadTexture("darkhungry.png");
 
-    acessorios[0].textura = LoadTexture ("Flor.png");
-    acessorios[1].textura = LoadTexture ("coroaview.png");
+    acessorios[0].textura = LoadTexture ("flor1.png");
+    acessorios[1].textura = LoadTexture ("coroa1.png");
     acessorios[2].textura = LoadTexture ("oculosview.png");
 
-    acessorios[0].textura_maior = LoadTexture ("Flor.png");
-    acessorios[1].textura_maior = LoadTexture ("coroa.png");
+    acessorios[0].textura_maior = LoadTexture ("flor1.png");
+    acessorios[1].textura_maior = LoadTexture ("coroa1.png");
     acessorios[2].textura_maior = LoadTexture ("oculos.png");
 
     Color cor_fundo;
@@ -339,10 +340,16 @@ int main()
 
         UpdateMusicStream(musica);
 
-        if (cuidado>5)
+        if (cuidado>=5)
         {
             cuidado=0;
-            moedas+=1000;
+            moedas+=10;
+            PlaySound(moeda);
+        }
+        if (cuidado2>=10)
+        {
+            cuidado2=0;
+            moedas+=10;
             PlaySound(moeda);
         }
 
@@ -407,6 +414,7 @@ int main()
             botaoC_press=true;
 
             cuidado++;
+            cuidado2++;
             PlaySound(som_pet);
             ultimo_carinho=tempo_atual;
         }
@@ -425,6 +433,7 @@ int main()
             botaoF_press=true;
 
             cuidado++;
+            cuidado2++;
             PlaySound(comer);
             ultima_comida=tempo_atual;
         }

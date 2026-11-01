@@ -4,6 +4,7 @@
 #include <time.h>
 #include <stdlib.h>
 #include <raylib.h>
+#define Tela_Dimensao 720
 
 typedef struct guardaroupaestado
 {

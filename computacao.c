@@ -17,7 +17,7 @@ int lojafunction (Color cor_fundo, Color cor_quadro, Music musica,GuardaRoupa *a
     int espaco = 24;
     int colunas = 3;
     int linhas = 2;
-    int tamanhodatela = 720;
+    int tamanhodatela = 720;tela
     int blocotamanho = 128;
 
     int x0 = ((tamanhodatela-(colunas*blocotamanho))-((colunas-1)*espaco))/2;
@@ -27,16 +27,16 @@ int lojafunction (Color cor_fundo, Color cor_quadro, Music musica,GuardaRoupa *a
     int y0 = ((tamanhodatela-(linhas*blocotamanho))-((linhas-1)*espaco))/2;
     int y1 = y0+blocotamanho+espaco;
 
-    int x0roupa = x0+(blocotamanho-96)/2;
-    int x1roupa = x1+(blocotamanho-96)/2;
+    int x0roupa = x0+(blocotamanho-80)/2;
+    int x1roupa = x1+(blocotamanho-110)/2;
     int x2roupa = x2+(blocotamanho-85)/2;
     int y01roupa = y0+(blocotamanho-96-16)/2;
     int y2roupa = y0+(blocotamanho-35)/2;
 
-    int ytexto = y01roupa+96;
-    int x0texto = x0roupa+32-10;
-    int x1texto = x1roupa+32-10;
-    int x2texto = x2roupa+32-10;
+    int ytexto = (y0+(blocotamanho-96-16)/2)+96;
+    int x0texto = (x0+(blocotamanho-96)/2)+32-10;
+    int x1texto = (x0+(blocotamanho-96)/2)+32-10;
+    int x2texto = (x0+(blocotamanho-96)/2)+32-10;
 
     int IndiceRoupaEmUso=-1;
     int c=0;
