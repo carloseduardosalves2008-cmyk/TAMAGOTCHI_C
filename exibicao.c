@@ -1,9 +1,10 @@
 #include "exibicao.h"
 
-void DrawPet (Texture2D Pet, Color cor_detalhes)
+void DrawPet (Texture2D Pet, Texture2D Fundo, Color cor_detalhes)
 {
     DrawRectangle(150,40,400,400,cor_detalhes);
     DrawRectangleLines(20,20,680,680,cor_detalhes);
+    DrawTexture(Fundo,190,80,WHITE);
     DrawTexture(Pet,190,80,WHITE);
 }
 
@@ -82,6 +83,24 @@ void DrawAccessories (GuardaRoupa *acessorios, int indice)
         break;
         case 2:
         DrawTexture(acessorios[indice].textura_maior,270,200,WHITE);
+        break;
+        case 3:
+        DrawTexture(acessorios[indice].textura_maior,260,110,WHITE);
+        break;
+        case 4:
+        DrawTexture(acessorios[indice].textura_maior,270,90,WHITE);
+        break;
+        case 5:
+        DrawTexture(acessorios[indice].textura_maior,310,90,WHITE);
+        break;
+        case 6:
+        DrawTexture(acessorios[indice].textura_maior,275,150,WHITE);
+        break;
+        case 7:
+        DrawTexture(acessorios[indice].textura_maior,243,110,WHITE);
+        break;
+        case 8:
+        DrawTexture(acessorios[indice].textura_maior,295,110,WHITE);
         break;
         default:
         break;

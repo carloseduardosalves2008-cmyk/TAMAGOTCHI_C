@@ -1,7 +1,5 @@
 # depslib dependency file v1.0
-1793502098 source:c:\users\cadudz\downloads\tamagotchi\main.c
-	<string.h>
-	"raylib.h"
+1793633433 source:c:\users\cadudz\downloads\tamagotchi\main.c
 	"computacao.h"
 	"exibicao.h"
 
@@ -10,18 +8,19 @@
 	<raylib.h>
 	"computacao.h"
 
-1793502696 source:c:\users\cadudz\downloads\tamagotchi\exibicao.c
+1793633749 source:c:\users\cadudz\downloads\tamagotchi\exibicao.c
 	"exibicao.h"
 
 1792637452 source:c:\users\cadudz\downloads\tamagotchi\recursos.rc
 
-1793423474 source:c:\users\cadudz\downloads\tamagotchi\computacao.c
+1793633433 source:c:\users\cadudz\downloads\tamagotchi\computacao.c
 	"computacao.h"
 
-1793548531 c:\users\cadudz\downloads\tamagotchi\computacao.h
+1793606931 c:\users\cadudz\downloads\tamagotchi\computacao.h
 	<time.h>
 	<stdlib.h>
 	<raylib.h>
+	<string.h>
 
 1791831221 c:\users\cadudz\downloads\tamagotchi\include\raylib.h
 	<stdarg.h>
@@ -64,4 +63,47 @@
 	<stdlib.h>
 	<string.h>
 	<math.h>
+
+1793633749 source:c:\users\cadudz\downloads\tamagotchi - copia\exibicao.c
+	"exibicao.h"
+
+1793328356 c:\users\cadudz\downloads\tamagotchi - copia\exibicao.h
+	<string.h>
+	<raylib.h>
+	"computacao.h"
+
+1794110165 c:\users\cadudz\downloads\tamagotchi - copia\computacao.h
+	<time.h>
+	<stdlib.h>
+	<raylib.h>
+	<string.h>
+
+1792637452 source:c:\users\cadudz\downloads\tamagotchi - copia\recursos.rc
+
+1793639057 source:c:\users\cadudz\downloads\tamagotchi - copia\main.c
+	"computacao.h"
+	"exibicao.h"
+
+1796273209 source:c:\users\cadudz\downloads\tamagotchi - teste\exibicao.c
+	"exibicao.h"
+
+1794678132 c:\users\cadudz\downloads\tamagotchi - teste\exibicao.h
+	<string.h>
+	<raylib.h>
+	"computacao.h"
+
+1796272471 c:\users\cadudz\downloads\tamagotchi - teste\computacao.h
+	<time.h>
+	<stdlib.h>
+	<raylib.h>
+	<string.h>
+
+1792637452 source:c:\users\cadudz\downloads\tamagotchi - teste\recursos.rc
+
+1796582475 source:c:\users\cadudz\downloads\tamagotchi - teste\computacao.c
+	"computacao.h"
+
+1796272471 source:c:\users\cadudz\downloads\tamagotchi - teste\main.c
+	"computacao.h"
+	"exibicao.h"
 
