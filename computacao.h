@@ -7,7 +7,7 @@
 #include <string.h>
 #define TELA_DIMENSAO 720
 #define TAMANHO_GUARDA_ROUPA 9
-#define PETS_QNT 18
+#define PETS_QNT 19
 #define COR_QNT 12
 
 typedef struct guardaroupaestado
@@ -22,11 +22,21 @@ typedef struct guardaroupaestado
 
 typedef struct Pets
 {
+    int id;
     Texture2D textura;
     Texture2D textura_olho_fechado;
     Sound som;
 
 }Pets_Type;
+
+typedef struct PetsEscolha
+{
+    Texture2D textura;
+    Texture2D textura_menor;
+    struct PetsEscolha *prox;
+    struct PetsEscolha *ant;
+
+}Pets_Escolha;
 
 typedef struct Cor
 {
@@ -42,10 +52,10 @@ typedef struct Cor
 
 int sorteio (int limit1, int limit2);
 GuardaRoupa *InicializaGuardaRoupa (int tamanho);
-Texture2D *InicializaPets (int tamanho);
+Pets_Escolha *InicializaPets ();
 Texture2D *InicializaCor (int tamanho);
 int lojafunction (Color cor_fundo, Color cor_quadro, Music musica,GuardaRoupa *acessorios, int *moedas, Sound erro);
-Pets_Type Petfunction (Music musica);
+Pets_Type Petfunction (Music musica,int *indice);
 Cor_Type Corfunction (Music musica);
 
 #endif // COMPUTACAO_H_INCLUDED

@@ -50,30 +50,29 @@ GuardaRoupa *InicializaGuardaRoupa (int tamanho)
     return acessorios;
 }
 
-Texture2D *InicializaPets (int tamanho)
+Pets_Escolha *InicializaPets ()
 {
-    Texture2D *pets = (Texture2D*)malloc(tamanho * sizeof(Texture2D));;
+    const char *nomes[]={
+    "KITTY", "MILO", "OREO", "PANTHERA", "PEPITO", "PO",
+    "URSO_PARDO", "URSO_POLAR", "LEO", "LULU", "ADELA", "PEIXE",
+    "CAPIVARA_MORANGO", "COCO", "PORCO", "VACA", "PASCAL", "ARARA","ONCA"};
 
-    pets[0] = LoadTexture ("KITTY.png");
-    pets[1] = LoadTexture ("MILO.png");
-    pets[2] = LoadTexture ("OREO.png");
-    pets[3] = LoadTexture ("PANTHERA.png");
-    pets[4] = LoadTexture ("PEPITO.png");
-    pets[5] = LoadTexture ("PO.png");
-    pets[6] = LoadTexture ("URSO_PARDO.png");
-    pets[7] = LoadTexture ("URSO_POLAR.png");
-    pets[8] = LoadTexture ("LEO.png");
-    pets[9] = LoadTexture ("LULU.png");
-    pets[10] = LoadTexture ("ADELA.png");
-    pets[11] = LoadTexture ("PEIXE.png");
-    pets[12] = LoadTexture ("CAPIVARA_MORANGO.png");
-    pets[13] = LoadTexture ("COCO.png");
-    pets[14] = LoadTexture ("PORCO.png");
-    pets[15] = LoadTexture ("VACA.png");
-    pets[16] = LoadTexture ("PASCAL.png");
-    pets[17] = LoadTexture ("ARARA.png");
+    Pets_Escolha *lista[PETS_QNT];
 
-    return pets;
+    for(int i=0; i<PETS_QNT;i++)
+    {
+        lista[i]=(Pets_Escolha*)malloc(sizeof(Pets_Escolha));
+        lista[i]->textura=LoadTexture(TextFormat("%s_GRANDE.png",nomes[i]));
+        lista[i]->textura_menor=LoadTexture(TextFormat("%s.png",nomes[i]));
+    }
+
+    for(int i=0; i<PETS_QNT;i++)
+    {
+        lista[i]->prox=lista[(i+1)%PETS_QNT];
+        lista[i]->ant=lista[(i-1+PETS_QNT)%PETS_QNT];
+    }
+
+    return lista[0];
 }
 
 Texture2D *InicializaCor (int tamanho)
@@ -209,41 +208,47 @@ int lojafunction (Color cor_fundo, Color cor_quadro, Music musica,GuardaRoupa *a
     return IndiceRoupaEmUso;
 }
 
-Pets_Type Petfunction (Music musica)
+Pets_Type Petfunction (Music musica, int *indice)
 {
     Texture2D xbtn = LoadTexture("X.png");
+    Texture2D direita_btn = LoadTexture("seta_direita.png");
+    Texture2D esquerda_btn = LoadTexture("seta_esquerda.png");
     Rectangle xbutton = {55,50,64,64};
-    Texture2D *pets =InicializaPets(PETS_QNT);
+    Pets_Escolha *petsinicio =InicializaPets();
+    Pets_Escolha *pets=petsinicio;
     Pets_Type escolhido;
+    Sound beep = LoadSound("beep.wav");
+    Sound selecionado = LoadSound("selecionado.wav");
 
-    int indice = 0;
     int espaco = 32;
-    int qnt_colunas = 6;
-    int qnt_linhas = 3;
-    int blocotamanho = 84;
+    int qnt_colunas = 1;
+    int qnt_linhas = 1;
+    int blocotamanho = 320;
+    int blocomenortamanho = 64;
 
     int startx = ((TELA_DIMENSAO-(qnt_colunas*blocotamanho))-((qnt_colunas-1)*espaco))/2;
     int starty = ((TELA_DIMENSAO-(qnt_linhas*blocotamanho))-((qnt_linhas-1)*espaco))/2;
 
     bool jaescolheu=false;
     int c=0;
-    int i;
+    int i=0;
+    int pet_atual = 0;
 
-    while (!jaescolheu)
+    if (*indice==-1)
     {
-        UpdateMusicStream(musica);
-        Vector2 mouseposi = GetMousePosition(); //EXTRAI A POSIÇÃO DO MOUSE EM VECTOR 2 (X,Y)
-
-        if (WindowShouldClose()){break;}
-
-
-        BeginDrawing();
-        ClearBackground(DARKGRAY);
-        DrawTexture(xbtn,55,50,WHITE);
-        DrawText("PERSONALIZAR",(TELA_DIMENSAO/2)-(MeasureText("PERSONALIZAR",50)/2),50,50,WHITE);
-
-        for (i=0;i<PETS_QNT;i++)
+        while (!jaescolheu)
         {
+            UpdateMusicStream(musica);
+            Vector2 mouseposi = GetMousePosition(); //EXTRAI A POSIÇÃO DO MOUSE EM VECTOR 2 (X,Y)
+
+            bool mousesobrebotaoX = CheckCollisionPointRec(mouseposi,xbutton);
+
+            if (WindowShouldClose() || (mousesobrebotaoX && IsMouseButtonPressed(MOUSE_BUTTON_LEFT)))
+            {
+                *indice=sorteio(18,0);
+                break;
+            }
+
             //Descobre linha e coluna atuais
             int col = i%qnt_colunas;
             int lin = i/qnt_colunas;
@@ -252,30 +257,61 @@ Pets_Type Petfunction (Music musica)
             int caixaX = startx+col*(espaco+blocotamanho);
             int caixaY = starty+lin*(espaco+blocotamanho);
 
-            //Cria e desenha caixa de colisao
+            int caixaX_esquerda = caixaX - blocomenortamanho - 120;
+            int caixaX_direita = caixaX + blocotamanho + 120;
+            int caixaY_menor = caixaY+(blocotamanho-blocomenortamanho)/2;
+
+            //Cria caixa de colisao
             Rectangle pet_botao = {caixaX,caixaY,(float)blocotamanho,(float)blocotamanho};
-            DrawRectangleRec(pet_botao,GRAY);
+            Rectangle pet_botao_direita = {caixaX_direita,caixaY_menor,(float)blocomenortamanho,(float)blocomenortamanho};
+            Rectangle pet_botao_esquerda = {caixaX_esquerda,caixaY_menor,(float)blocomenortamanho,(float)blocomenortamanho};
 
             //Calcula coordenadas do pet baseado em suas dimensões
-            int petX = caixaX+(blocotamanho-pets[i].width)/2;
-            int petY = caixaY+(blocotamanho-pets[i].height-16)/2;
-
-            DrawTexture(pets[i],petX,petY,WHITE);
+            int petX = caixaX+(blocotamanho-pets->textura.width)/2;
+            int petY = caixaY+(blocotamanho-pets->textura.height-16)/2;
+            int petX_direita = caixaX_direita-pets->prox->textura_menor.width;
+            int petX_esquerda = caixaX_esquerda+esquerda_btn.width;
 
             //Calcula coordenadas do texto baseado em suas dimensões
             int textoY = caixaY+(blocotamanho-28);
             int textoCentroX = caixaX+(blocotamanho)/2;
 
-            if (CheckCollisionPointRec(mouseposi,pet_botao) && IsMouseButtonPressed(MOUSE_LEFT_BUTTON))
+            if (IsKeyPressed(KEY_ENTER) || (CheckCollisionPointRec(mouseposi,pet_botao) && IsMouseButtonPressed(MOUSE_LEFT_BUTTON)))
             {
-                indice=i;
+                *indice=pet_atual;
                 jaescolheu=true;
+                PlaySound(selecionado);
             }
+            else if (IsKeyPressed(KEY_LEFT) || (CheckCollisionPointRec(mouseposi,pet_botao_direita) && IsMouseButtonPressed(MOUSE_LEFT_BUTTON)))
+            {
+                pet_atual=(pet_atual+1)%PETS_QNT;
+                pets=pets->prox;
+                PlaySound(beep);
+            }
+            else if (IsKeyPressed(KEY_RIGHT) || (CheckCollisionPointRec(mouseposi,pet_botao_esquerda) && IsMouseButtonPressed(MOUSE_LEFT_BUTTON)))
+            {
+                pet_atual=(pet_atual-1+PETS_QNT)%PETS_QNT;
+                pets=pets->ant;
+                PlaySound(beep);
+            }
+
+            BeginDrawing();
+            ClearBackground(DARKGRAY);
+            DrawTexture(xbtn,55,50,WHITE);
+            DrawText("PERSONALIZAR",(TELA_DIMENSAO/2)-(MeasureText("PERSONALIZAR",50)/2),50,50,WHITE);
+            DrawRectangleRec(pet_botao,GRAY);
+            DrawRectangleRec(pet_botao_direita,LIGHTGRAY);
+            DrawRectangleRec(pet_botao_esquerda,LIGHTGRAY);
+            DrawTexture(direita_btn,caixaX_direita,caixaY_menor,WHITE);
+            DrawTexture(esquerda_btn,caixaX_esquerda,caixaY_menor,WHITE);
+            DrawTexture(pets->textura,petX,petY,WHITE);
+            DrawTexture(pets->prox->textura_menor,petX_direita,caixaY_menor,WHITE);
+            DrawTexture(pets->ant->textura_menor,petX_esquerda,caixaY_menor,WHITE);
+            EndDrawing();
         }
-        EndDrawing();
     }
 
-    switch (indice)
+    switch (*indice)
     {
         case 0:
             escolhido.textura = LoadTexture ("KITTY_GRANDE.png");
@@ -367,14 +403,27 @@ Pets_Type Petfunction (Music musica)
             escolhido.textura_olho_fechado = LoadTexture ("ARARA_OLHO_FECHADO.png");
             escolhido.som = LoadSound("grasnido.wav");
             break;
+        case 18:
+            escolhido.textura = LoadTexture ("ONCA_GRANDE.png");
+            escolhido.textura_olho_fechado = LoadTexture ("ONCA_OLHO_FECHADO.png");
+            escolhido.som = LoadSound("rugido_urso.wav");
+            break;
     }
 
+    Pets_Escolha *atual=petsinicio;
     for (c=0;c<PETS_QNT;c++)
     {
-        UnloadTexture(pets[c]);
+        Pets_Escolha *proximo=atual->prox;
+        UnloadTexture(atual->textura);
+        UnloadTexture(atual->textura_menor);
+        free(atual);
+        atual=proximo;
     }
-    free(pets);
     UnloadTexture(xbtn);
+    UnloadTexture(direita_btn);
+    UnloadTexture(esquerda_btn);
+    UnloadSound(beep);
+    UnloadSound(selecionado);
     return escolhido;
 }
 

@@ -92,7 +92,7 @@
 	<raylib.h>
 	"computacao.h"
 
-1796272471 c:\users\cadudz\downloads\tamagotchi - teste\computacao.h
+1796913390 c:\users\cadudz\downloads\tamagotchi - teste\computacao.h
 	<time.h>
 	<stdlib.h>
 	<raylib.h>
@@ -100,10 +100,10 @@
 
 1792637452 source:c:\users\cadudz\downloads\tamagotchi - teste\recursos.rc
 
-1796582475 source:c:\users\cadudz\downloads\tamagotchi - teste\computacao.c
+1796996336 source:c:\users\cadudz\downloads\tamagotchi - teste\computacao.c
 	"computacao.h"
 
-1796272471 source:c:\users\cadudz\downloads\tamagotchi - teste\main.c
+1796833750 source:c:\users\cadudz\downloads\tamagotchi - teste\main.c
 	"computacao.h"
 	"exibicao.h"
 

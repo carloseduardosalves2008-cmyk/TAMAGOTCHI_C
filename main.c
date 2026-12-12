@@ -21,16 +21,13 @@ int main()
     int volume=-1;
     int cuidado=0;
     int cuidado2=0;
-    int tipo = sorteio(10,1);
     int mostrar=1;
-    int Tamanho_Guarda_Roupa = 6;
     int IndiceRoupaEmUso=-1;
-    int IndicePetEmUso=-1;
 
     bool botaoC_press=false;
     bool botaoF_press=false;
 
-    GuardaRoupa *acessorios = InicializaGuardaRoupa(Tamanho_Guarda_Roupa);
+    GuardaRoupa *acessorios = InicializaGuardaRoupa(TAMANHO_GUARDA_ROUPA);
 
     double tempo_inicio_aviso;
     float tempo_botao=0.0f;
@@ -51,6 +48,7 @@ int main()
 
     Cor_Type cor;
     Pets_Type pet;
+    pet.id=-1;
 
     Texture2D loja = LoadTexture("loja.png");
     Texture2D x = LoadTexture("X.png");
@@ -162,7 +160,7 @@ int main()
 
     PlayMusicStream(musica);
 
-    pet=Petfunction(musica);
+    pet=Petfunction(musica,&pet.id);
 
     cor=Corfunction(musica);
 
